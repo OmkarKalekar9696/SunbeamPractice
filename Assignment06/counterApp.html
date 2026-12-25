@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter Application</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background-color: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+            text-align: center;
+        }
+
+        h1 {
+            color: #15385e;
+            margin-bottom: 30px;
+        }
+
+        #counter {
+            font-size: 70px;
+            font-weight: bold;
+            color: black;
+            background-color: #eeeeee;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .decrement {
+            background-color: #dc2626;
+        }
+
+        .increment {
+            background-color: #15803d;
+        }
+
+        .reset {
+            background-color: #555555;
+        }
+
+        @media (max-width: 450px) {
+            .container {
+                padding: 20px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Counter Application</h1>
+
+        <div id="counter">0</div>
+
+        <div class="buttons">
+
+            <button class="decrement" onclick="decrement()">
+                - Decrement
+            </button>
+
+            <button class="increment" onclick="increment()">
+                + Increment
+            </button>
+
+            <button class="reset" onclick="resetCounter()">
+                Reset
+            </button>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        // Initialize counter value
+        let count = 0;
+
+        // Get counter element
+        const counter = document.getElementById("counter");
+
+        // Function to update counter display
+        function updateCounter() {
+
+            counter.innerText = count;
+
+            // Change color according to counter value
+            if (count > 0) {
+                counter.style.color = "green";
+            }
+            else if (count < 0) {
+                counter.style.color = "red";
+            }
+            else {
+                counter.style.color = "black";
+            }
+        }
+
+        // Increment function
+        function increment() {
+            count++;
+            updateCounter();
+        }
+
+        // Decrement function
+        function decrement() {
+            count--;
+            updateCounter();
+        }
+
+        // Reset function
+        function resetCounter() {
+            count = 0;
+            updateCounter();
+        }
+
+    </script>
+
+</body>
+</html>
